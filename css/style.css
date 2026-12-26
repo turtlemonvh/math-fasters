@@ -55,6 +55,12 @@ input[type=text] { font: 700 1.3rem var(--display); color: var(--ink); backgroun
 .swatch { width: 52px; height: 52px; border-radius: 12px; border: 3px solid transparent; background: var(--deep); cursor: pointer; padding: 6px; }
 .swatch[aria-pressed=true] { border-color: var(--ink); }
 
+/* about */
+.textlink { font: 400 1rem var(--body); color: var(--muted); background: none; border: 0; padding: 10px 14px; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.about p { margin: 0; max-width: 60ch; }
+.about a.btn { align-self: flex-start; text-decoration: none; }
+#about-title:focus { outline: none; }
+
 /* map */
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: min(100%, 680px); }
 .who { display: flex; align-items: center; gap: 10px; font-family: var(--display); min-width: 0; }

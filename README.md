@@ -49,6 +49,8 @@ On the mission map, tap the gear to open the grown-up screen for that pilot. It 
 
 **Mission log**: every mission played, with score, facts missed and time taken. Copy a text summary or download a CSV spreadsheet.
 
+An About page, linked from the pilot screen and the bottom of the grown-up screen, tells families what the game is and links here.
+
 Progress is saved in the browser on each device. Nothing is sent anywhere, and progress does not move between devices.
 
 ## Development

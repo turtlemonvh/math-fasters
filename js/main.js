@@ -367,6 +367,19 @@ function logTab() {
     }).join('')}</section>`;
 }
 
+// ---------- about ----------
+let aboutLink = null; // the link that opened the page, so Back returns to the same spot
+function showAbout(link) {
+  aboutLink = link;
+  show('s-about');
+  $('#s-about').scrollTop = 0;
+  $('#about-title').focus();
+}
+function closeAbout() {
+  show(aboutLink.closest('.screen').id);
+  aboutLink.focus(); // also scrolls it back into view
+}
+
 function renderSettings() {
   $('#set-title').textContent = pilot.name;
   $('#set-tabs').innerHTML = [['settings', 'Settings'], ['progress', 'Progress'], ['log', 'Mission log']].map(([k, t]) => chip('set-tab', k, setTab === k, t)).join('');
@@ -394,6 +407,8 @@ const actions = {
   pause: pauseGame,
   resume: () => { $('#pause').hidden = true; game?.resume(); },
   quit: () => { game?.stop(); game = null; persist(); renderMap(); },
+  about: showAbout,
+  'about-done': closeAbout,
   'settings-done': () => { persist(); renderMap(); },
   'set-tab': el => { setTab = el.dataset.v; renderSettings(); },
   'set-period': el => { period = { kind: el.dataset.v, offset: 0 }; renderSettings(); },
