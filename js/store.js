@@ -1,7 +1,8 @@
 // Profiles and progress live in this browser only (localStorage). Nothing is sent anywhere.
 const KEY = 'mathfasters.v1';
 
-const blank = () => ({ profiles: [], sound: true });
+// holdGear: settings open only after a 2-second hold on the gear.
+const blank = () => ({ profiles: [], sound: true, holdGear: false });
 
 export function load() {
   try {

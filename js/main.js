@@ -90,6 +90,8 @@ function renderMap() {
   $('#map-ops').innerHTML = ops.length > 1 ? ops.map(o => chip('set-op', o, o === op, `${L.OPS[o].sym} ${L.OPS[o].name}`)).join('') : '';
   $('#map-scenes').innerHTML = Object.entries(SCENES).map(([id, sc]) => chip('set-scene', id, id === scene, `${sc.name}<small>${sc.hint}</small>`)).join('');
   $('#map-title').innerHTML = `${SCENES[scene].lead} <span>${L.SECTORS[op]}</span>`;
+  $('#gear').setAttribute('aria-label', data.holdGear ? 'Settings: hold for 2 seconds' : 'Settings');
+  $('#gear-hint').hidden = !data.holdGear;
   let nextMarked = false;
   const items = missions.map((m, i) => {
     const open = L.isUnlocked(missions, i, pilot.missions, startAt(op));
@@ -281,6 +283,9 @@ function settingsTab() {
       <p class="muted">More to see and hear. Off to start; switch on what suits ${esc(pilot.name)}.</p></section>
     <section><h3>Sound</h3>
       <div class="chips">${chip('toggle-sound', '', data.sound, 'Sound on (all pilots)')}</div></section>
+    <section><h3>Opening settings</h3>
+      <div class="chips">${chip('toggle-hold', '', data.holdGear, 'Hide settings behind a long press')}</div>
+      <p class="muted">When this is on, the gear opens only after holding it for 2 seconds, so kids don't wander in. Applies to all pilots.</p></section>
     <section><h3>Careful</h3>
       <label for="confirm-name">To erase progress or delete this pilot, first type the pilot's name: ${esc(pilot.name)}</label>
       <input id="confirm-name" type="text" autocomplete="off" autocapitalize="none" spellcheck="false">
@@ -425,6 +430,7 @@ const actions = {
     persist(); renderSettings();
   },
   'toggle-sound': () => { data.sound = !data.sound; setSound(data.sound); persist(); renderSettings(); },
+  'toggle-hold': () => { data.holdGear = !data.holdGear; persist(); renderSettings(); },
   reset: () => {
     if (!nameConfirmed()) return;
     pilot.missions = {}; pilot.facts = {}; pilot.days = {}; pilot.log = [];
@@ -475,16 +481,19 @@ $('#new-form').addEventListener('submit', e => {
   renderMap();
 });
 
-// Grown-up gate: hold the gear for 2 seconds.
+// The gear opens settings with a tap, or with a 2-second hold if a grown-up has chosen that.
 {
   const gear = $('#gear');
   let t = 0;
+  const open = () => { unlock(); setTab = 'settings'; renderSettings(); };
   const cancel = () => { clearTimeout(t); gear.classList.remove('holding'); };
+  gear.addEventListener('click', () => { if (!data.holdGear) { open(); sfx.click(); } });
   gear.addEventListener('pointerdown', e => {
+    if (!data.holdGear) return;
     e.preventDefault();
     cancel();
     gear.classList.add('holding');
-    t = setTimeout(() => { cancel(); unlock(); setTab = 'settings'; renderSettings(); }, 2000);
+    t = setTimeout(() => { cancel(); open(); }, 2000);
   });
   for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) gear.addEventListener(ev, cancel);
   gear.addEventListener('contextmenu', e => e.preventDefault());
