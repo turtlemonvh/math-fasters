@@ -220,14 +220,11 @@
       mark('play');
       autoplay();
     },
-    // A grown-up holds the gear, then switches subjects on, adds times tables and changes the speed.
+    // A grown-up opens settings, then switches subjects on, adds times tables and changes the speed.
     async tune() {
       tap('[data-act="pick-pilot"]');
       await wait(300);
-      const gear = $('#gear'), [x, y] = centre(gear);
-      tapDot(x, y); pointer(gear, 'pointerdown', x, y); mark('hold');
-      await wait(2100);
-      mark('settings');
+      tap('#gear'); mark('settings');
       await wait(900);
       tap('[data-act="toggle-op"][data-v="add"]'); mark('ops');
       await wait(750);
@@ -247,14 +244,11 @@
       await wait(900);
       mark('end');
     },
-    // Hold the gear for two seconds, then open the progress grid.
+    // Open settings, then the progress grid.
     async progress() {
       tap('[data-act="pick-pilot"]');
       await wait(500);
-      const gear = $('#gear'), [x, y] = centre(gear);
-      tapDot(x, y); pointer(gear, 'pointerdown', x, y); mark('hold');
-      await wait(2100);
-      mark('settings');
+      tap('#gear'); mark('settings');
       await wait(700);
       tap('[data-act="set-tab"][data-v="progress"]'); mark('grid');
       await wait(500);

@@ -32,7 +32,7 @@ Facts can be multiplication, division, addition or subtraction. A grown-up choos
 
 Each kid gets a pilot with their own progress. Each kind of fact has its own mission map: one mission per number (or pair of numbers) and a mixed finale. Finishing a mission unlocks the next and earns 1 to 3 stars. Free practice lets a pilot pick any numbers, with no stars.
 
-On the mission map, hold the gear for 2 seconds to open the grown-up screen for that pilot. It has three tabs.
+On the mission map, tap the gear to open the grown-up screen for that pilot. It has three tabs.
 
 **Settings**
 
@@ -42,6 +42,7 @@ On the mission map, hold the gear for 2 seconds to open the grown-up screen for 
 - which mission the pilot starts at, per kind of fact (later ones still unlock by earning stars)
 - look: Tock the robot co-pilot and rocky asteroids (on to start; turn off for the plain look on older tablets)
 - extra effects, each off to start: rich sounds, streak flames, chunky explosions, star-chart mission map
+- hide settings behind a long press: the gear then opens only after holding it for 2 seconds (off to start, applies to every pilot on the device)
 - erase progress or delete the pilot, after typing the pilot's name
 
 **Progress**: a grid of every fact, coloured by how well the pilot knows it. View it for a day, a week or all time and page back through earlier days and weeks. Day-by-day history starts from the day this feature first ran on the device.
